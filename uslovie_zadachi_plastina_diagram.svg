@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="900" height="860" viewBox="0 0 900 860"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Квадратная пластина с круглым отверстием</title>
+  <desc id="desc">Чёрно-белая размерная схема квадратной пластины со стороной A, центральным круглым отверстием радиуса r и длиной окружности L. Показаны расстояния y от верхнего правого угла до окружности по диагонали и x от окружности до правого края. Размер A указан по двум сторонам квадрата.</desc>
+
+  <defs>
+    <!-- Arrow tips terminate exactly at the endpoints of dimension lines. -->
+    <marker id="dimArrow" viewBox="0 0 12 12"
+            markerWidth="12" markerHeight="12"
+            refX="10" refY="6"
+            markerUnits="userSpaceOnUse"
+            orient="auto-start-reverse">
+      <path d="M 0,0 L 10,6 L 0,12 Z" fill="#111"/>
+    </marker>
+    <marker id="leaderArrow" viewBox="0 0 12 12"
+            markerWidth="12" markerHeight="12"
+            refX="10" refY="6"
+            markerUnits="userSpaceOnUse"
+            orient="auto">
+      <path d="M 0,0 L 10,6 L 0,12 Z" fill="#111"/>
+    </marker>
+    <style>
+      .plate { fill: none; stroke: #111; stroke-width: 3.5; }
+      .dim { fill: none; stroke: #111; stroke-width: 2.2;
+             marker-start: url(#dimArrow); marker-end: url(#dimArrow); }
+      .leader { fill: none; stroke: #111; stroke-width: 2.1;
+                marker-end: url(#leaderArrow); }
+      .extension { fill: none; stroke: #111; stroke-width: 1.7; }
+      .label { font-family: Arial, "DejaVu Sans", sans-serif;
+               font-size: 32px; fill: #111; }
+      .label-small { font-family: Arial, "DejaVu Sans", sans-serif;
+                     font-size: 30px; fill: #111; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="860" fill="#fff"/>
+
+  <!-- Square plate and centered circular opening -->
+  <rect class="plate" x="160" y="90" width="560" height="560"/>
+  <circle class="plate" cx="440" cy="370" r="100"/>
+  <circle cx="440" cy="370" r="4.5" fill="#111"/>
+
+  <!-- Radius r: center to the top point of the circular opening -->
+  <line class="dim" x1="440" y1="370" x2="440" y2="270"/>
+  <text class="label-small" x="462" y="326">r</text>
+
+  <!-- Distance x: from the rightmost point of the circle to the right edge -->
+  <line class="dim" x1="540" y1="370" x2="720" y2="370"/>
+  <text class="label" x="630" y="342" text-anchor="middle">x</text>
+
+  <!-- Distance y: from the upper-right square corner to the circle along the diagonal -->
+  <line class="dim" x1="720" y1="90" x2="510.711" y2="299.289"/>
+  <text class="label" x="630" y="170" text-anchor="middle"
+        transform="rotate(-45 630 170)">y</text>
+
+  <!-- Circumference L: leader points to the circumference -->
+  <path class="leader" d="M 275,535 L 369.289,440.711"/>
+  <text class="label" x="252" y="560">L</text>
+
+  <!-- Vertical side dimension A, extensions aligned with the square corners -->
+  <line class="extension" x1="160" y1="90" x2="82" y2="90"/>
+  <line class="extension" x1="160" y1="650" x2="82" y2="650"/>
+  <line class="dim" x1="82" y1="90" x2="82" y2="650"/>
+  <text class="label" x="48" y="370" text-anchor="middle"
+        transform="rotate(-90 48 370)">A</text>
+
+  <!-- Horizontal side dimension A, extensions aligned with the square corners -->
+  <line class="extension" x1="160" y1="650" x2="160" y2="735"/>
+  <line class="extension" x1="720" y1="650" x2="720" y2="735"/>
+  <line class="dim" x1="160" y1="735" x2="720" y2="735"/>
+  <text class="label" x="440" y="785" text-anchor="middle">A</text>
+</svg>
